@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Etudiants xmlns="http://bibliotheque"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://bibliotheque bibliotheque.xsd">
+
+  <Etudiant Matricule="ETU_1">
+    <NomPrenom>Fatou Mbaye</NomPrenom>
+    <Email>fgmbaye@gmail.com</Email>
+    <Filiere>Informatique</Filiere>
+    <Niveau>L2</Niveau>
+  </Etudiant>
+
+  <Etudiant Matricule="ETU_2">
+    <NomPrenom>Aissatou Dione</NomPrenom>
+    <Email>ayoudione@gmail.com</Email>
+    <Filiere>Mathématiques</Filiere>
+    <Niveau>L1</Niveau>
+  </Etudiant>
+
+  <Etudiant Matricule="ETU_3">
+    <NomPrenom>Aminata Fall</NomPrenom>
+    <Email>aminatafall@gmail.com</Email>
+    <Filiere>Physique</Filiere>
+    <Niveau>M1</Niveau>
+  </Etudiant>
+
+  <Etudiant Matricule="ETU_4">
+    <NomPrenom>Cheikh Seye</NomPrenom>
+    <Email>cheikhseye@gmail.com</Email>
+    <Filiere>Littérature</Filiere>
+    <Niveau>L1</Niveau>
+  </Etudiant>
+</Etudiants>

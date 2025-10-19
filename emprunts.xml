@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Emprunts xmlns="http://bibliotheque"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://bibliotheque bibliotheque.xsd">
+
+  <Emprunt Numero="001">
+    <ISBN>978-1-2345-6789-0</ISBN>
+    <MatriculeEtudiant>ETU_1</MatriculeEtudiant>
+    <DateEmprunt>2025-10-10</DateEmprunt>
+    <DateRetourPrevue>2025-10-25</DateRetourPrevue>
+    <Statut>EnCours</Statut>
+  </Emprunt>
+
+  <Emprunt Numero="002">
+    <ISBN>978-1-1234-5678-2</ISBN>
+    <MatriculeEtudiant>ETU_2</MatriculeEtudiant>
+    <DateEmprunt>2025-09-20</DateEmprunt>
+    <DateRetourPrevue>2025-10-05</DateRetourPrevue>
+    <Statut>EnRetard</Statut>
+  </Emprunt>
+
+  <Emprunt Numero="003">
+    <ISBN>978-1-8888-7777-1</ISBN>
+    <MatriculeEtudiant>ETU_3</MatriculeEtudiant>
+    <DateEmprunt>2025-10-01</DateEmprunt>
+    <DateRetourPrevue>2025-10-15</DateRetourPrevue>
+    <Statut>Retourné</Statut>
+  </Emprunt>
+
+</Emprunts>

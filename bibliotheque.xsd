@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tc="http://bibliotheque/types"
+           targetNamespace="http://bibliotheque"
+           xmlns="http://bibliotheque"
+           elementFormDefault="qualified">
+
+  <xs:include schemaLocation="types-communs.xsd"/>
+
+  <!--   LIVRES              -->
+  <xs:element name="Catalogue">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Livre" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Titre" type="xs:string"/>
+              <xs:element name="Auteurs">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Auteur" type="xs:string" minOccurs="1" maxOccurs="5"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="Editeur" type="xs:string"/>
+              <xs:element name="AnneePublication">
+                <xs:simpleType>
+                  <xs:restriction base="xs:gYear">
+                    <xs:minInclusive value="1500"/>
+                    <xs:maxInclusive value="2025"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Categorie">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="Informatique"/>
+                    <xs:enumeration value="Mathématiques"/>
+                    <xs:enumeration value="Physique"/>
+                    <xs:enumeration value="Littérature"/>
+                    <xs:enumeration value="Histoire"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ExemplairesDisponibles">
+                <xs:simpleType>
+                  <xs:restriction base="xs:integer">
+                    <xs:minInclusive value="0"/>
+                    <xs:maxInclusive value="100"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="ISBN" type="xs:string" use="required"/>
+            <xs:attribute name="langue" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="fr"/>
+                  <xs:enumeration value="en"/>
+                  <xs:enumeration value="ar"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <!--   EMPRUNTS            -->
+  <xs:element name="Emprunts">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Emprunt" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ISBN" type="xs:string"/>
+              <xs:element name="MatriculeEtudiant" type="xs:string"/>
+              <xs:element name="DateEmprunt" type="xs:date"/>
+              <xs:element name="DateRetourPrevue" type="xs:date"/>
+              <xs:element name="Statut">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="EnCours"/>
+                    <xs:enumeration value="Retourné"/>
+                    <xs:enumeration value="EnRetard"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="Numero" type="xs:integer" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!--   ETUDIANTS           -->
+  <xs:element name="Etudiants">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Etudiant" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NomPrenom">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:minLength value="2"/>
+                    <xs:maxLength value="50"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Email" type="xs:string"/>
+              <xs:element name="Filiere" type="xs:string"/>
+              <xs:element name="Niveau">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="L1"/>
+                    <xs:enumeration value="L2"/>
+                    <xs:enumeration value="L3"/>
+                    <xs:enumeration value="M1"/>
+                    <xs:enumeration value="M2"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="Matricule" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

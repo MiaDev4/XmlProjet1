@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://bibliotheque/types"
+           xmlns="http://bibliotheque/types"
+           elementFormDefault="qualified">
+
+  <!-- Type ISBN -->
+  <xs:simpleType name="ISBNType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{3}-\d-\d{4}-\d{4}-\d"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Type Email -->
+  <xs:simpleType name="mailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Type Matricule Étudiant -->
+  <xs:simpleType name="MatriEtu">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="ETU-\d{5}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Type Numéro d’emprunt -->
+  <xs:simpleType name="NumEmprunt">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="EMP-\d{6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>
